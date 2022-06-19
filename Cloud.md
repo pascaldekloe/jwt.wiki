@@ -16,9 +16,12 @@ func GoogleIAPKeys() (*jwt.KeyRegister, error) {
         }
 
         var keys jwt.KeyRegister
-        _, err := keys.LoadJWK(bytes)
+        n, err := keys.LoadJWK(bytes)
         if err != nil {
                 return nil, fmt.Errorf("Google Identity-Aware Proxy public key lookup unusable: %w", err)
+        }
+        if n == 0 {
+                return nil, fmt.Errorf("Google Identity-Aware Proxy public key lookup empty: %s", bytes)
         }
         return &keys, nil
 }
