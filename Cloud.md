@@ -27,6 +27,9 @@ func GoogleIAPKeys() (*jwt.KeyRegister, error) {
 Cloud services can apply tokens from the “assertion” header.
 
 ```go
+// IMKeys has the recognised credentials for the Identity Management service.
+var IMKeys jwt.KeyRegister
+
 // ClientCreds returns the credentials of a client request.
 func ClientCreds(req *http.Request) (*jwt.Claims, error) {
 	// https://cloud.google.com/iap/docs/signed-headers-howto#securing_iap_headers
